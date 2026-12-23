@@ -10,8 +10,8 @@ from sklearn.pipeline import make_pipeline
 def load_model():
     train = load_dataset("liri-uzh/cfpb-complaints-mini")["train"].to_pandas()
     model = make_pipeline(
-        TfidfVectorizer(stop_words="english", ngram_range=(1, 2), min_df=2),
-        LogisticRegression(max_iter=1000),
+        TfidfVectorizer(ngram_range=(1, 2), min_df=2, sublinear_tf=True),
+        LogisticRegression(C=10, max_iter=2000),
     )
     model.fit(train["text"], train["label"])
     return model

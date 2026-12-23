@@ -9,10 +9,10 @@ data = load_dataset("liri-uzh/cfpb-complaints-mini")
 train = data["train"].to_pandas()
 test = data["test"].to_pandas()
 
-# Baseline: turn text into numbers, then classify
+# Turn text into numbers, then classify (settings chosen in tune.py)
 model = make_pipeline(
-    TfidfVectorizer(stop_words="english", ngram_range=(1, 2), min_df=2),
-    LogisticRegression(max_iter=1000),
+    TfidfVectorizer(ngram_range=(1, 2), min_df=2, sublinear_tf=True),
+    LogisticRegression(C=10, max_iter=2000),
 )
 
 # Learn from the training set only
