@@ -1,10 +1,12 @@
-# Start in the same light colors as THEMES["light"] in app.py
+# Start in the light colors from style.css
 [theme]
 base = "light"
-primaryColor = "#1f4e79"
-backgroundColor = "#f7f8fa"
-secondaryBackgroundColor = "#ffffff"
-textColor = "#1a2230"
+primaryColor = "#0b4f5c"
+backgroundColor = "#e6edec"
+secondaryBackgroundColor = "#f8fbfa"
+textColor = "#12282d"
+font = "Barlow:https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&display=swap"
+headingFont = "Barlow Condensed:https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&display=swap"
 
 # Hide the developer menu: the app has its own theme button
 [client]

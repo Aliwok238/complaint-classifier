@@ -1,0 +1,24 @@
+<div class="corner">
+  <a href="https://github.com/Aliwok238/complaint-classifier" target="_blank" rel="noopener" aria-label="Source code on GitHub" title="Source code on GitHub">
+    <span class="icon github"></span>
+  </a>
+  <button type="button" class="theme-switch" aria-label="Switch color theme" title="Switch color theme">
+    <span class="icon sun"></span>
+    <span class="icon moon"></span>
+  </button>
+</div>
+<script>
+  // The theme changes in the browser only, so the Python script is not restarted
+  const root = document.documentElement;
+  if (!root.dataset.theme) {
+    root.dataset.theme = localStorage.getItem("theme") || "light";
+  }
+  if (!window.themeSwitchReady) {
+    window.themeSwitchReady = true;
+    document.addEventListener("click", (event) => {
+      if (!event.target.closest(".theme-switch")) return;
+      root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
+      localStorage.setItem("theme", root.dataset.theme);
+    });
+  }
+</script>
