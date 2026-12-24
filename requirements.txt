@@ -1,0 +1,4 @@
+datasets==5.2.0
+matplotlib==3.11.2
+scikit-learn==1.10.0
+streamlit==1.69.0
